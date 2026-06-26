@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ffd6e7,#ffeef5);
+overflow:hidden;
+color:#6d214f;
+}
+
+.page{
+display:none;
+min-height:100vh;
+padding:40px 20px;
+justify-content:center;
+align-items:center;
+text-align:center;
+flex-direction:column;
+}
+
+.active{
+display:flex;
+}
+
+.container{
+background:white;
+padding:35px;
+border-radius:25px;
+max-width:750px;
+box-shadow:0 15px 35px rgba(0,0,0,.15);
+animation:fade .8s;
+}
+
+h1{
+margin-bottom:20px;
+font-size:38px;
+}
+
+p{
+font-size:19px;
+line-height:1.8;
+margin:20px 0;
+}
+
+input{
+padding:14px;
+width:260px;
+border:none;
+border-radius:30px;
+outline:none;
+background:#ffe3ee;
+text-align:center;
+font-size:16px;
+}
+
+button{
+margin:10px;
+padding:13px 28px;
+border:none;
+border-radius:30px;
+background:#ff5f99;
+color:white;
+font-size:16px;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+background:#ff3f83;
+}
+
+.hint{
+margin-top:15px;
+font-size:15px;
+color:#888;
+}
+
+.nav{
+margin-top:25px;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+</style>
+
+</head>
+<body>
+
+<!-- Password Page -->
+<div class="page active" id="page0">
+<div class="container">
+
+<h1>A Small Surprise</h1>
+
+<p>Only one person can unlock this little surprise...</p>
+
+<input type="password" id="password" placeholder="Enter Password">
+
+<br><br>
+
+<button onclick="checkPassword()">Unlock</button>
+
+<div class="hint">
+Hint: The sport I play professionally
+</div>
+
+</div>
+</div>
+
+<!-- Page 1 -->
+<div class="page" id="page1">
+<div class="container">
+
+<h1>Happy Birthday!</h1>
+
+<p>
+
+First of all, Happy Birthday to one of the most wonderful people I've ever met.
+I genuinely hope today brings you happiness, laughter, and countless beautiful memories because you truly deserve them.
+
+I know we've had our own moments, conversations, and memories that I'll always treasure. Whether you realize it or not, you've made many ordinary days feel special just by being yourself. Your smile, your kindness, and the way you carry yourself have always been something I admire.
+
+Today isn't just another day—it's the day someone incredibly special came into this world. So take time to smile, laugh, eat lots of cake, and enjoy every single moment because today belongs to you.
+
+No matter where life takes us in the future, I sincerely hope you achieve every dream you work so hard for. Stay exactly the amazing person you are.
+
+Happy Birthday once again.
+
+</p>
+
+<div class="nav">
+<button onclick="showPage(0)">Back</button>
+<button onclick="showPage(2)">Next</button>
+</div>
+
+</div>
+</div>
+
+<!-- Page 2 -->
+<div class="page" id="page2">
+<div class="container">
+
+<h1>One Last Thing...</h1>
+
+<p>
+
+There's something I've always wanted you to know—even though you already do.
+
+Yes... I like you.
+
+Not because you're perfect, but because you're simply you. Being around you has always made me happier than you probably realize. Whether things ever change or not, I'm genuinely grateful that I got the chance to know someone like you.
+
+Thank you for every smile, every conversation, every little memory, and for simply existing in my life. Those moments mean more to me than I can explain.
+
+I don't expect anything from this message except that it makes you smile, even if only for a few seconds.
+
+Once again...
+
+Happy Birthday.
+
+May this year bring you endless happiness, good health, success, and people who always remind you how amazing you are.
+
+Take care of yourself... and never stop smiling.
+
+</p>
+
+<div class="nav">
+<button onclick="showPage(1)">Back</button>
+</div>
+
+</div>
+</div>
+
+<script>
+
+const pass = "cricket";
+
+function checkPassword(){
+
+let entered = document.getElementById("password").value;
+
+if(entered === pass){
+showPage(1);
+}else{
+alert("Wrong Password");
+}
+
+}
+
+function showPage(n){
+
+document.querySelectorAll(".page").forEach(page=>{
+page.classList.remove("active");
+});
+
+document.getElementById("page"+n).classList.add("active");
+
+}
+
+</script>
+
+</body>
+</html>
+
